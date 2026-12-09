@@ -136,3 +136,6 @@ target_precompile_headers(qmlgreet PRIVATE
     <QQmlEngine>
     <QQuickWindow>
 )
+
+# Generated translation catalogs.
+include("${CMAKE_CURRENT_SOURCE_DIR}/translations/Translations.cmake" OPTIONAL)
