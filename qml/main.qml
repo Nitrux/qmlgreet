@@ -370,8 +370,9 @@ Window {
                 interval: 1000; running: true; repeat: true
                 onTriggered: {
                     var d = new Date()
-                    timeLabel.text = Qt.formatDateTime(d, "hh:mm")
-                    var formattedDate = Qt.formatDateTime(d, "dddd, d MMMM yyyy")
+                    var locale = Qt.locale()
+                    timeLabel.text = d.toLocaleTimeString(locale, Locale.ShortFormat)
+                    var formattedDate = d.toLocaleDateString(locale, Locale.LongFormat)
                     dateLabel.text = ConfigLowercaseDate ? formattedDate.toLowerCase() : formattedDate
                 }
             }

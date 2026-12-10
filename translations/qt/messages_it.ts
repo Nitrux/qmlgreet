@@ -5,116 +5,116 @@
         <message>
             <source>User</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["cacbd25f723d75b1482c6bb61e140674efe256490611108bf14a11bc1172bdf4", "contextual:f8c62f192e6ff24d36559b829fb55b5e122b1c68fffff55af13965de0cdd1ed9"]]</translatorcomment>
+TolkTolk records: [["cacbd25f723d75b1482c6bb61e140674efe256490611108bf14a11bc1172bdf4", "contextual:422f83e7084543c13f70783642d31575aa1707ad1d408644e7df6894bebf3f32"]]</translatorcomment>
             <translation>Utente</translation>
         </message>
         <message>
             <source>Session</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["fcdd128a34ed256e4c7aa5c00a5d36ba42a4dfc28a809d748597432383713880", "contextual:108d0bd4aab97a36438b1ba07471f9f51ae8458067993cf17068895007e371c8"]]</translatorcomment>
+TolkTolk records: [["fcdd128a34ed256e4c7aa5c00a5d36ba42a4dfc28a809d748597432383713880", "contextual:c69ddf5757ebac2fa851d78db0e088a40e6141f279a902b91c89d107096e5b12"]]</translatorcomment>
             <translation>Sessione</translation>
         </message>
         <message>
             <source>Logging In</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["04821da07c2c0b76135a2b8ec6e06abb605e34b16b4c5ea7ff91cf7e810a6f04", "contextual:6a37ffe3ff53d0227ced5d44cf9787faa491bf439248d309078fad29473beedc"]]</translatorcomment>
-            <translation>Accediendo</translation>
+TolkTolk records: [["5d9316922f3ff5b4bbfd1a0a8711a45177952993e81983e24d543360979ae1f4", "contextual:7cdde9efbbbf8dba1a4ce31bca7f788a3ee6e9a9f709ffb8bb6cd8f3628fb6af"]]</translatorcomment>
+            <translation>Connessione</translation>
         </message>
         <message>
             <source>Verifying Credentials</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["66aa2371d2b570bbf9e04d9501457c1dda3a2363975946844295ed9000c9c2e6", "contextual:6a37ffe3ff53d0227ced5d44cf9787faa491bf439248d309078fad29473beedc"]]</translatorcomment>
-            <translation>Verificando i dati di accesso</translation>
+TolkTolk records: [["3694c510336688d261e06ddbe98bb3478a582c43791d8a2a60669621046983af", "contextual:7cdde9efbbbf8dba1a4ce31bca7f788a3ee6e9a9f709ffb8bb6cd8f3628fb6af"]]</translatorcomment>
+            <translation>Verifica delle credenziali</translation>
         </message>
         <message>
             <source>Starting your session.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8bf39c8ee45a1f840846dd46eef9448ed2b3aefcf2d8f9b3bcc3145526e6969b", "contextual:5bb4c8e5cfdb737cb789a36985bba8d29401d2e0b3488ca6c0cc5341db2f9485"]]</translatorcomment>
-            <translation>Avviando la sessione</translation>
+TolkTolk records: [["693e88bbc8e6f8d7158978d4e96d6295a680bec792270be642cf242eecd79199", "contextual:930da1d39d97ca5e8d45eeab5f4a26b32097b8a5eaca16b15e2367c527266d6f"]]</translatorcomment>
+            <translation>Iniziando la tua sessione.</translation>
         </message>
         <message>
             <source>Checking your sign-in details.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["eb65d22e729caac4ca26ed362d7ab3b7ff9ab76626552a8e7281138beafd14c6", "contextual:5bb4c8e5cfdb737cb789a36985bba8d29401d2e0b3488ca6c0cc5341db2f9485"]]</translatorcomment>
-            <translation>Verificando i tuoi dettagli di accesso</translation>
+TolkTolk records: [["06e2c9019c96dd070ed6cc6f944c709b37da1f3c43c62cd55ed89f7b906a97fb", "contextual:930da1d39d97ca5e8d45eeab5f4a26b32097b8a5eaca16b15e2367c527266d6f"]]</translatorcomment>
+            <translation>Verifica dei dati di accesso.</translation>
         </message>
         <message>
             <source>Fingerprint did not match.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["8f44699276a1204c585cd5fc0a0102f017faf98d1331e0a4916294b09578aa83", "contextual:476905da34a655293fb750e52d1013f2ba98ef19d85ef85f948bfa142bbad911"]]</translatorcomment>
-            <translation>Il dito digitale non corrisponde</translation>
+TolkTolk records: [["e5e597f27c7ad4057b8496c8ed878e69b2af11fb8e94dc55bbe1f98c6d259805", "contextual:c3776e1656ec4c686a19139e615b185630a26e32d1f26103d58c3f1e510b0413"]]</translatorcomment>
+            <translation>L’impronta digitale non coincide.</translation>
         </message>
         <message>
             <source>Place your finger on the sensor.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["95cd566389b0c37d0d34a495af7d572ab62f22a3a90da3dd115b27a9e1c02581", "contextual:d5ed744178fc1dbb57c2a474c5442c33b84e32f909fa79af022ba21a3d8f8d04"]]</translatorcomment>
-            <translation>Metti il dito sul sensore</translation>
+TolkTolk records: [["f817d0c554b466a13a3db18fc2ca903e3eeaa85dc6e33e4ae860ab844e8b9c70", "contextual:df03c4fdc1dff8f8caa33defd7ba532d37093a12f7cb0a6b379b1a383b7c1aa3"]]</translatorcomment>
+            <translation>Metti il dito sul sensore.</translation>
         </message>
         <message>
             <source>Enter your PIN</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["6277abd9396f601ad81bd92373f2a50e7e2617444eec9ee1bff4e3e9efee9100", "contextual:5009c97723b0b522e0bf55d09a9d365b5f3f4439be7fa443c9d814499ab43cf0"]]</translatorcomment>
+TolkTolk records: [["6277abd9396f601ad81bd92373f2a50e7e2617444eec9ee1bff4e3e9efee9100", "contextual:fad2113a1c39e11b93b2a9c61a6af887ed515e87a05a178172f5c9eec5fa230f"]]</translatorcomment>
             <translation>Inserisci il tuo PIN</translation>
         </message>
         <message>
             <source>Enter your password</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ed02aafc43b9cd4493c7f40e621cc03a765a670813c3ba775f25017c9cdbf091", "contextual:5009c97723b0b522e0bf55d09a9d365b5f3f4439be7fa443c9d814499ab43cf0"]]</translatorcomment>
+TolkTolk records: [["ed02aafc43b9cd4493c7f40e621cc03a765a670813c3ba775f25017c9cdbf091", "contextual:fad2113a1c39e11b93b2a9c61a6af887ed515e87a05a178172f5c9eec5fa230f"]]</translatorcomment>
             <translation>Inserisci la tua password</translation>
         </message>
         <message>
             <source>Follow the authentication instructions</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["7b88227eec4203f248832ee9c6d0890c36828c2fc4a505837fd01d881e33511f", "contextual:18193a8962931c57a0f5a2fe4c456c1c4ed95f71ccff8c068e3f23fd658e7678"]]</translatorcomment>
-            <translation>Segui le istruzioni di autenticazione</translation>
+TolkTolk records: [["505d09046067cf3d0867f345bf05121be67a4c48fc07bce21bf40d58f19d3c67", "contextual:1421312583b8ab7ee11be341a600ff16c36eba253b1a753946815b13cb55edbb"]]</translatorcomment>
+            <translation>Segui le istruzioni di autenticazione.</translation>
         </message>
         <message>
             <source>Enter password</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["4113774332c1cb1917cbcdc6751226d69f29b482f8ba45fd7e7d36d5ea0c99fd", "contextual:73acf34c7f09761e657ba14265658dcf84aa6ee46a69512d05ea7565d3693f90"]]</translatorcomment>
+TolkTolk records: [["4113774332c1cb1917cbcdc6751226d69f29b482f8ba45fd7e7d36d5ea0c99fd", "contextual:c2f46a83b63476df4a0755f56d43a3ee663d65e813cc09e3060512848479907a"]]</translatorcomment>
             <translation>Inserisci la password</translation>
         </message>
         <message>
             <source>Submit PIN</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["bc5af1f36342cd4065704d4774c2de3f7ca71fa6a6dcb318a1cfddd94d509226", "contextual:6d49a8f811aa351b0a39f8b890f5317c25e22cfe56ccb7c91fd9bf96e2ed31a4"]]</translatorcomment>
-            <translation>Invia il PIN</translation>
+TolkTolk records: [["61cd536c60445c9c55264612df7fb1b20de2b1eee93bb30f2b29e07df230931a", "contextual:7995d222d6face6e0bbed0bda1dbf7f1ea53f1f6e8b009b4a3c813d70a42ed58"]]</translatorcomment>
+            <translation>Inserisci il PIN</translation>
         </message>
         <message>
             <source>Delete digit</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["ef0d3ed11c5c6271707828c1acb4384644dd404c087a058dc6c5850dccec55a8", "contextual:d977a9250bb449717cf327e89ca3e0c22fec69dbd54dc56051acc7091f887da6"]]</translatorcomment>
-            <translation>Elimina un numero</translation>
+TolkTolk records: [["793d05d318bdfee8ceeddd956a58a7306c04a34ac200ca29aa5c17efcfea4952", "contextual:2bfff8124504e392183ea0ecb2ffb1c34e10230ac0cec19cd8960be75617547d"]]</translatorcomment>
+            <translation>Elimina cifra</translation>
         </message>
         <message>
             <source>Authentication Failed (%1)</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["1e6e008fc7151adb04682013fac79613a067e9b6a18fb621b9dd636b83ab7d4b", "contextual:7835ba53955dfbde2448df51c4ef7b298077eccf5b53ca7ba36ee0137295dde2"]]</translatorcomment>
+TolkTolk records: [["1e6e008fc7151adb04682013fac79613a067e9b6a18fb621b9dd636b83ab7d4b", "contextual:d6ed70aab6f4680a1e141f9fea15b889498c895f7d8368b9246b881545152662"]]</translatorcomment>
             <translation>Autenticazione fallita (%1)</translation>
         </message>
         <message>
             <source>Login Failed</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["580d021dff367236245ae2ebb7d91f2bc53117f17f3fe5b598dc67afc18fcfc9", "contextual:7835ba53955dfbde2448df51c4ef7b298077eccf5b53ca7ba36ee0137295dde2"]]</translatorcomment>
-            <translation>Accesso fallito</translation>
+TolkTolk records: [["259a48c4712637317ba12dd7d8d44ac47e6956888a66fbcb3c0d38d840e1b0c7", "contextual:d6ed70aab6f4680a1e141f9fea15b889498c895f7d8368b9246b881545152662"]]</translatorcomment>
+            <translation>Accesso non riuscito</translation>
         </message>
         <message>
             <source>Try again or cancel to return to the login screen.</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["9ffe46de645df0e737e0fc37749c87a4d16478166f1e05f68132028bdebed19b", "contextual:d652f8374e2b94e1b741102ff305fb6ff59a1b70f3de8a71c17f467dde585826"]]</translatorcomment>
-            <translation>Prova di nuovo o cancela per tornare alla schermata di login.</translation>
+TolkTolk records: [["4cd80410c0134ce6571869e0513c90c13c42531248fed5fffa52b4dd86066bb0", "contextual:932a7b7527da15adbe9535e3ca106b5afdc6ee233b4aea34b24a36ffc9a28991"]]</translatorcomment>
+            <translation>Prova di nuovo o annulla per tornare alla schermata di accesso.</translation>
         </message>
         <message>
             <source>Try Again</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["84329b04cc505018fd7ac88afa31f972beeda9ed880fe3fac0ed1f663d447992", "contextual:aaec0dcf78fdbad9bac719af2169988f8ce31996e494266d32b9183a57689449"]]</translatorcomment>
+TolkTolk records: [["84329b04cc505018fd7ac88afa31f972beeda9ed880fe3fac0ed1f663d447992", "contextual:6581531028ac6b13d109724386ce566b5acbb3404e263ae2730820619f96e680"]]</translatorcomment>
             <translation>Prova di nuovo</translation>
         </message>
         <message>
             <source>Cancel</source>
             <translatorcomment>Machine translated by TolkTolk.
-TolkTolk records: [["b590f1791f57a4c24a7a4ff0dbcf56566432c3c2306fa335a3c4e2969a118a22", "contextual:3d99dfdf8704e8f31e7bc20ab1d187cffda46bb496092ae27f740426656c099b"]]</translatorcomment>
-            <translation>Cancella</translation>
+TolkTolk records: [["18c9d912a21072ddff188e816624629685101130d7b2abd498114a8a45236727", "contextual:ad70afffed738ab438595dccd603af92b0cf96215bc9dca7b9ef6ef030499e46"]]</translatorcomment>
+            <translation>Annulla</translation>
         </message>
     </context>
 </TS>
