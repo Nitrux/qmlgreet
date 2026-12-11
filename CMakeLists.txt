@@ -74,6 +74,8 @@ add_executable(qmlgreet
     src/main.cpp
     src/backend/AuthWrapper.cpp
     src/backend/AuthWrapper.h
+    src/backend/FingerprintMessages.cpp
+    src/backend/FingerprintMessages.h
     src/backend/LayerShell.cpp
     src/backend/LayerShell.h
     src/backend/SessionModel.cpp

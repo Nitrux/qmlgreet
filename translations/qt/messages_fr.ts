@@ -116,5 +116,25 @@ TolkTolk records: [["31cdf4e23ccb6d02e1f9d1d97388d7d4c4748da395792aef3d0aba7368b
 TolkTolk records: [["46ad3916f6a0979841df9c4ba6f5310d34434d95024912df97b2eba644d0a60d", "contextual:80e25e255196871047a86cd4225a026af7370e13285ed13fc2d2f6c0cc33936f"]]</translatorcomment>
             <translation>Annuler</translation>
         </message>
+        <message>
+            <source>Try scanning your finger again.</source>
+            <translation>Scannez à nouveau votre doigt.</translation>
+        </message>
+        <message>
+            <source>Center your finger on the sensor and try again.</source>
+            <translation>Centrez votre doigt sur le capteur et réessayez.</translation>
+        </message>
+        <message>
+            <source>Lift your finger, then place it on the sensor again.</source>
+            <translation>Levez votre doigt, puis replacez-le sur le capteur.</translation>
+        </message>
+        <message>
+            <source>Fingerprint verification timed out.</source>
+            <translation>Le délai de vérification de l’empreinte est dépassé.</translation>
+        </message>
+        <message>
+            <source>The fingerprint reader encountered an error.</source>
+            <translation>Une erreur est survenue sur le lecteur d’empreintes.</translation>
+        </message>
     </context>
 </TS>

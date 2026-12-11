@@ -371,7 +371,9 @@ Window {
                 onTriggered: {
                     var d = new Date()
                     var locale = Qt.locale()
-                    timeLabel.text = d.toLocaleTimeString(locale, Locale.ShortFormat)
+                    var formattedTime = d.toLocaleTimeString(locale, Locale.ShortFormat)
+                    formattedTime = formattedTime.replace(locale.amText, "").replace(locale.pmText, "")
+                    timeLabel.text = formattedTime.replace(/\s+/g, " ").trim()
                     var formattedDate = d.toLocaleDateString(locale, Locale.LongFormat)
                     dateLabel.text = ConfigLowercaseDate ? formattedDate.toLowerCase() : formattedDate
                 }
@@ -626,11 +628,15 @@ Window {
                     id: promptHeader
                     visible: authenticationView.hasPrompt
                     Layout.fillWidth: true
-                    readonly property bool scanInstruction: !auth.requiresInput
-                        && /^(please\s+)?(place|swipe|press|touch|scan)\b/i.test(auth.currentPrompt.trim())
-                    readonly property bool fingerprintMismatch: !auth.requiresInput
-                        && auth.currentPrompt.trim() === "Failed to match fingerprint"
+                    readonly property string fingerprintState: auth.fingerprintState
+                    readonly property bool scanInstruction: ["scan", "retry", "center", "remove"].indexOf(fingerprintState) >= 0
+                    readonly property bool fingerprintMismatch: fingerprintState === "mismatch"
                     text1: fingerprintMismatch ? qsTr("Fingerprint did not match.")
+                        : fingerprintState === "retry" ? qsTr("Try scanning your finger again.")
+                        : fingerprintState === "center" ? qsTr("Center your finger on the sensor and try again.")
+                        : fingerprintState === "remove" ? qsTr("Lift your finger, then place it on the sensor again.")
+                        : fingerprintState === "timeout" ? qsTr("Fingerprint verification timed out.")
+                        : fingerprintState === "error" ? qsTr("The fingerprint reader encountered an error.")
                         : scanInstruction ? qsTr("Place your finger on the sensor.")
                         : auth.currentPrompt
                     text2: auth.requiresInput

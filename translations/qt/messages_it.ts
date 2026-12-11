@@ -116,5 +116,25 @@ TolkTolk records: [["84329b04cc505018fd7ac88afa31f972beeda9ed880fe3fac0ed1f663d4
 TolkTolk records: [["18c9d912a21072ddff188e816624629685101130d7b2abd498114a8a45236727", "contextual:ad70afffed738ab438595dccd603af92b0cf96215bc9dca7b9ef6ef030499e46"]]</translatorcomment>
             <translation>Annulla</translation>
         </message>
+        <message>
+            <source>Try scanning your finger again.</source>
+            <translation>Prova a scansionare di nuovo il dito.</translation>
+        </message>
+        <message>
+            <source>Center your finger on the sensor and try again.</source>
+            <translation>Centra il dito sul sensore e riprova.</translation>
+        </message>
+        <message>
+            <source>Lift your finger, then place it on the sensor again.</source>
+            <translation>Solleva il dito, poi appoggialo di nuovo sul sensore.</translation>
+        </message>
+        <message>
+            <source>Fingerprint verification timed out.</source>
+            <translation>Tempo scaduto per la verifica dell’impronta.</translation>
+        </message>
+        <message>
+            <source>The fingerprint reader encountered an error.</source>
+            <translation>Si è verificato un errore nel lettore di impronte.</translation>
+        </message>
     </context>
 </TS>

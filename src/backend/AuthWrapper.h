@@ -4,6 +4,7 @@
 #pragma once
 
 #include <QObject>
+#include "FingerprintMessages.h"
 #include <QTimer>
 #include <QLocalSocket>
 #include <QJsonObject>
@@ -17,6 +18,7 @@
 class AuthWrapper : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QString fingerprintState READ fingerprintState NOTIFY promptChanged)
     
     // UI Properties
     Q_PROPERTY(QString currentPrompt READ currentPrompt NOTIFY promptChanged)
@@ -27,6 +29,8 @@ class AuthWrapper : public QObject
 
 public:
     explicit AuthWrapper(QObject *parent = nullptr);
+
+    QString fingerprintState() const { return requiresInput() ? QString() : FingerprintMessages::classify(m_prompt); }
 
     // Property Getters
     QString currentPrompt() const { return m_prompt; }
