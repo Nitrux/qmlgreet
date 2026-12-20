@@ -9,6 +9,122 @@ TolkTolk records: [["721e5b29ababb5190f8619abaff97f0801d01b3c94ded914bb26241584b
             <translation>Utilisateur</translation>
         </message>
         <message>
+            <source>Layout</source>
+            <translation>Disposition</translation>
+        </message>
+        <message>
+            <source>English (US)</source>
+            <translation>Anglais (États-Unis)</translation>
+        </message>
+        <message>
+            <source>English (UK)</source>
+            <translation>Anglais (Royaume-Uni)</translation>
+        </message>
+        <message>
+            <source>German</source>
+            <translation>Allemand</translation>
+        </message>
+        <message>
+            <source>French</source>
+            <translation>Français</translation>
+        </message>
+        <message>
+            <source>Spanish</source>
+            <translation>Espagnol</translation>
+        </message>
+        <message>
+            <source>Italian</source>
+            <translation>Italien</translation>
+        </message>
+        <message>
+            <source>Portuguese</source>
+            <translation>Portugais</translation>
+        </message>
+        <message>
+            <source>Portuguese (Brazil)</source>
+            <translation>Portugais (Brésil)</translation>
+        </message>
+        <message>
+            <source>Russian</source>
+            <translation>Russe</translation>
+        </message>
+        <message>
+            <source>Ukrainian</source>
+            <translation>Ukrainien</translation>
+        </message>
+        <message>
+            <source>Polish</source>
+            <translation>Polonais</translation>
+        </message>
+        <message>
+            <source>Czech</source>
+            <translation>Tchèque</translation>
+        </message>
+        <message>
+            <source>Slovak</source>
+            <translation>Slovaque</translation>
+        </message>
+        <message>
+            <source>Hungarian</source>
+            <translation>Hongrois</translation>
+        </message>
+        <message>
+            <source>Turkish</source>
+            <translation>Turc</translation>
+        </message>
+        <message>
+            <source>Swedish</source>
+            <translation>Suédois</translation>
+        </message>
+        <message>
+            <source>Norwegian</source>
+            <translation>Norvégien</translation>
+        </message>
+        <message>
+            <source>Danish</source>
+            <translation>Danois</translation>
+        </message>
+        <message>
+            <source>Finnish</source>
+            <translation>Finnois</translation>
+        </message>
+        <message>
+            <source>Dutch</source>
+            <translation>Néerlandais</translation>
+        </message>
+        <message>
+            <source>Belgian</source>
+            <translation>Belge</translation>
+        </message>
+        <message>
+            <source>German (Switzerland)</source>
+            <translation>Allemand (Suisse)</translation>
+        </message>
+        <message>
+            <source>German (Austria)</source>
+            <translation>Allemand (Autriche)</translation>
+        </message>
+        <message>
+            <source>Japanese</source>
+            <translation>Japonais</translation>
+        </message>
+        <message>
+            <source>Korean</source>
+            <translation>Coréen</translation>
+        </message>
+        <message>
+            <source>Hebrew</source>
+            <translation>Hébreu</translation>
+        </message>
+        <message>
+            <source>Arabic</source>
+            <translation>Arabe</translation>
+        </message>
+        <message>
+            <source>Spanish (Latin America)</source>
+            <translation>Espagnol (Amérique latine)</translation>
+        </message>
+        <message>
             <source>Session</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["6959b4159575d8dd76d9f3bbe2c6437904f861e7860c35abd18deffb1c3425a0", "contextual:5178e24be31a84b277724cf01d9663778f439db5b40fb7d8ba3333afef0ba8a2"]]</translatorcomment>
@@ -135,6 +251,30 @@ TolkTolk records: [["46ad3916f6a0979841df9c4ba6f5310d34434d95024912df97b2eba644d
         <message>
             <source>The fingerprint reader encountered an error.</source>
             <translation>Une erreur est survenue sur le lecteur d’empreintes.</translation>
+        </message>
+        <message>
+            <source>Suspend</source>
+            <translation>Mettre en veille</translation>
+        </message>
+        <message>
+            <source>Hibernate</source>
+            <translation>Mettre en veille prolongée</translation>
+        </message>
+        <message>
+            <source>Hybrid Sleep</source>
+            <translation>Veille hybride</translation>
+        </message>
+        <message>
+            <source>Suspend Then Hibernate</source>
+            <translation>Mettre en veille puis en veille prolongée</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>Redémarrer</translation>
+        </message>
+        <message>
+            <source>Shut Down</source>
+            <translation>Éteindre</translation>
         </message>
     </context>
 </TS>

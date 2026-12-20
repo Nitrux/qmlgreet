@@ -28,7 +28,12 @@ LayerShell::LayerShell(QObject *parent) : QObject(parent)
 LayerShell::~LayerShell()
 {
     if (m_layerSurface) zwlr_layer_surface_v1_destroy(m_layerSurface);
-    if (m_layerShell) zwlr_layer_shell_v1_destroy(m_layerShell);
+    if (m_layerShell) {
+        if (zwlr_layer_shell_v1_get_version(m_layerShell) >= ZWLR_LAYER_SHELL_V1_DESTROY_SINCE_VERSION)
+            zwlr_layer_shell_v1_destroy(m_layerShell);
+        else
+            wl_proxy_destroy(reinterpret_cast<wl_proxy *>(m_layerShell));
+    }
     // Do NOT destroy m_wlDisplay or m_wlRegistry; Qt owns those.
 }
 
@@ -83,10 +88,10 @@ void LayerShell::initWayland()
 
 void LayerShell::registryHandleGlobal(void *data, struct wl_registry *registry, uint32_t name, const char *interface, uint32_t version)
 {
-    (void)version; // Unused parameter
     LayerShell *self = static_cast<LayerShell*>(data);
     if (strcmp(interface, zwlr_layer_shell_v1_interface.name) == 0) {
-        self->m_layerShell = (struct zwlr_layer_shell_v1 *)wl_registry_bind(registry, name, &zwlr_layer_shell_v1_interface, 1);
+        const auto bindVersion = qMin(version, static_cast<uint32_t>(zwlr_layer_shell_v1_interface.version));
+        self->m_layerShell = (struct zwlr_layer_shell_v1 *)wl_registry_bind(registry, name, &zwlr_layer_shell_v1_interface, bindVersion);
     }
 }
 

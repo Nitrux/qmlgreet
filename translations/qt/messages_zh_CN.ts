@@ -9,6 +9,122 @@ TolkTolk records: [["0d0e1a86b3aa787709b00329fcd32b5baf036c87067c8d6c27a466675cb
             <translation>用户</translation>
         </message>
         <message>
+            <source>Layout</source>
+            <translation>键盘布局</translation>
+        </message>
+        <message>
+            <source>English (US)</source>
+            <translation>英语（美国）</translation>
+        </message>
+        <message>
+            <source>English (UK)</source>
+            <translation>英语（英国）</translation>
+        </message>
+        <message>
+            <source>German</source>
+            <translation>德语</translation>
+        </message>
+        <message>
+            <source>French</source>
+            <translation>法语</translation>
+        </message>
+        <message>
+            <source>Spanish</source>
+            <translation>西班牙语</translation>
+        </message>
+        <message>
+            <source>Italian</source>
+            <translation>意大利语</translation>
+        </message>
+        <message>
+            <source>Portuguese</source>
+            <translation>葡萄牙语</translation>
+        </message>
+        <message>
+            <source>Portuguese (Brazil)</source>
+            <translation>葡萄牙语（巴西）</translation>
+        </message>
+        <message>
+            <source>Russian</source>
+            <translation>俄语</translation>
+        </message>
+        <message>
+            <source>Ukrainian</source>
+            <translation>乌克兰语</translation>
+        </message>
+        <message>
+            <source>Polish</source>
+            <translation>波兰语</translation>
+        </message>
+        <message>
+            <source>Czech</source>
+            <translation>捷克语</translation>
+        </message>
+        <message>
+            <source>Slovak</source>
+            <translation>斯洛伐克语</translation>
+        </message>
+        <message>
+            <source>Hungarian</source>
+            <translation>匈牙利语</translation>
+        </message>
+        <message>
+            <source>Turkish</source>
+            <translation>土耳其语</translation>
+        </message>
+        <message>
+            <source>Swedish</source>
+            <translation>瑞典语</translation>
+        </message>
+        <message>
+            <source>Norwegian</source>
+            <translation>挪威语</translation>
+        </message>
+        <message>
+            <source>Danish</source>
+            <translation>丹麦语</translation>
+        </message>
+        <message>
+            <source>Finnish</source>
+            <translation>芬兰语</translation>
+        </message>
+        <message>
+            <source>Dutch</source>
+            <translation>荷兰语</translation>
+        </message>
+        <message>
+            <source>Belgian</source>
+            <translation>比利时</translation>
+        </message>
+        <message>
+            <source>German (Switzerland)</source>
+            <translation>德语（瑞士）</translation>
+        </message>
+        <message>
+            <source>German (Austria)</source>
+            <translation>德语（奥地利）</translation>
+        </message>
+        <message>
+            <source>Japanese</source>
+            <translation>日语</translation>
+        </message>
+        <message>
+            <source>Korean</source>
+            <translation>韩语</translation>
+        </message>
+        <message>
+            <source>Hebrew</source>
+            <translation>希伯来语</translation>
+        </message>
+        <message>
+            <source>Arabic</source>
+            <translation>阿拉伯语</translation>
+        </message>
+        <message>
+            <source>Spanish (Latin America)</source>
+            <translation>西班牙语（拉丁美洲）</translation>
+        </message>
+        <message>
             <source>Session</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["a63280253f17d4401f9d5b66220903ea555fbd499bd9196ee0392696d192c18f", "contextual:ca2b955a3939ed7565897da15409a058c8e480545c49a8a4ae889b2d2ebe4530"]]</translatorcomment>
@@ -135,6 +251,30 @@ TolkTolk records: [["2cd0f3be8738a86cede1a1452f874f31d569864bbb00cacd4130990f461
         <message>
             <source>The fingerprint reader encountered an error.</source>
             <translation>指纹读取器发生错误。</translation>
+        </message>
+        <message>
+            <source>Suspend</source>
+            <translation>挂起</translation>
+        </message>
+        <message>
+            <source>Hibernate</source>
+            <translation>休眠</translation>
+        </message>
+        <message>
+            <source>Hybrid Sleep</source>
+            <translation>混合睡眠</translation>
+        </message>
+        <message>
+            <source>Suspend Then Hibernate</source>
+            <translation>先挂起再休眠</translation>
+        </message>
+        <message>
+            <source>Restart</source>
+            <translation>重新启动</translation>
+        </message>
+        <message>
+            <source>Shut Down</source>
+            <translation>关机</translation>
         </message>
     </context>
 </TS>

@@ -282,16 +282,29 @@ Window {
 
     // --- Top Elements ---
     
-    // Top Left: User
-    RowLayout {
+    GridLayout {
+        id: header
+        readonly property real comboWidth: Maui.Style.units.gridUnit * 13
+        readonly property real labelWidth: Math.max(userLabel.implicitWidth, layoutLabel.implicitWidth, sessionLabel.implicitWidth)
+        readonly property bool wide: width >= comboWidth * 3 + userLabel.implicitWidth + layoutLabel.implicitWidth
+                                      + sessionLabel.implicitWidth + columnSpacing * 6
+        readonly property bool stackedLabels: !wide && width >= Math.max(comboWidth, labelWidth) * 3 + columnSpacing * 2
+
         opacity: root.contentOpacity
         anchors.top: parent.top
         anchors.left: parent.left
+        anchors.right: parent.right
         anchors.margins: Maui.Style.space.big
-        spacing: Maui.Style.space.medium
+        columnSpacing: Maui.Style.space.medium
+        rowSpacing: Maui.Style.space.medium
+        flow: stackedLabels ? GridLayout.TopToBottom : GridLayout.LeftToRight
+        rows: stackedLabels ? 2 : -1
+        columns: wide ? 7 : stackedLabels ? 3 : 2
+        uniformCellWidths: stackedLabels
         z: 10
 
         Label {
+            id: userLabel
             text: qsTr("User")
             color: Maui.Theme.textColor
             font.weight: Font.DemiBold
@@ -299,30 +312,83 @@ Window {
         }
         ComboBox {
             id: userCombo
-            Layout.preferredWidth: 200
+            Layout.preferredWidth: header.comboWidth
+            Layout.fillWidth: !header.wide
             model: userModel
             textRole: "realName"
-            KeyNavigation.tab: sessionCombo
+            KeyNavigation.tab: layoutCombo
             KeyNavigation.backtab: root.lastVisiblePowerButton(avatarButton)
             Keys.onRightPressed: function(event) {
                 if (!popup.visible) {
-                    sessionCombo.forceActiveFocus()
+                    layoutCombo.forceActiveFocus()
                     event.accepted = true
                 }
             }
         }
-    }
-
-    // Top Right: Session
-    RowLayout {
-        opacity: root.contentOpacity
-        anchors.top: parent.top
-        anchors.right: parent.right
-        anchors.margins: Maui.Style.space.big
-        spacing: Maui.Style.space.medium
-        z: 10
-
         Label {
+            id: layoutLabel
+            text: qsTr("Layout")
+            color: Maui.Theme.textColor
+            font.weight: Font.DemiBold
+            verticalAlignment: Text.AlignVCenter
+        }
+        ComboBox {
+            id: layoutCombo
+            Layout.preferredWidth: header.comboWidth
+            Layout.fillWidth: !header.wide
+            popupScrollBar: true
+            popup.height: Math.min(popup.implicitHeight, Maui.Style.units.gridUnit * 40)
+            readonly property var layoutCodes: ["us", "gb", "de", "fr", "es", "it", "pt", "br", "ru", "ua", "pl", "cz", "sk", "hu", "tr", "se", "no", "dk", "fi", "nl", "be", "ch", "at", "jp", "kr", "il", "ara", "latam"]
+            model: [
+                qsTr("English (US)"),
+                qsTr("English (UK)"),
+                qsTr("German"),
+                qsTr("French"),
+                qsTr("Spanish"),
+                qsTr("Italian"),
+                qsTr("Portuguese"),
+                qsTr("Portuguese (Brazil)"),
+                qsTr("Russian"),
+                qsTr("Ukrainian"),
+                qsTr("Polish"),
+                qsTr("Czech"),
+                qsTr("Slovak"),
+                qsTr("Hungarian"),
+                qsTr("Turkish"),
+                qsTr("Swedish"),
+                qsTr("Norwegian"),
+                qsTr("Danish"),
+                qsTr("Finnish"),
+                qsTr("Dutch"),
+                qsTr("Belgian"),
+                qsTr("German (Switzerland)"),
+                qsTr("German (Austria)"),
+                qsTr("Japanese"),
+                qsTr("Korean"),
+                qsTr("Hebrew"),
+                qsTr("Arabic"),
+                qsTr("Spanish (Latin America)")
+            ]
+            function syncLayout() {
+                currentIndex = Math.max(0, layoutCodes.indexOf(keyboardLayout.current()))
+            }
+            Component.onCompleted: syncLayout()
+            onActivated: function(index) {
+                if (!keyboardLayout.apply(layoutCodes[index]))
+                    syncLayout()
+            }
+            KeyNavigation.backtab: userCombo
+            KeyNavigation.tab: sessionCombo
+            KeyNavigation.left: userCombo
+            KeyNavigation.right: sessionCombo
+        }
+
+        Item {
+            visible: header.wide
+            Layout.fillWidth: true
+        }
+        Label {
+            id: sessionLabel
             text: qsTr("Session")
             color: Maui.Theme.textColor
             font.weight: Font.DemiBold
@@ -330,14 +396,15 @@ Window {
         }
         ComboBox {
             id: sessionCombo
-            Layout.preferredWidth: 240
+            Layout.preferredWidth: header.comboWidth
+            Layout.fillWidth: !header.wide
             model: sessionModel
             textRole: "name"
             KeyNavigation.tab: avatarButton
-            KeyNavigation.backtab: userCombo
+            KeyNavigation.backtab: layoutCombo
             Keys.onLeftPressed: function(event) {
                 if (!popup.visible) {
-                    userCombo.forceActiveFocus()
+                    layoutCombo.forceActiveFocus()
                     event.accepted = true
                 }
             }
@@ -346,16 +413,21 @@ Window {
 
     // Top Center: Clock and Battery
     ColumnLayout {
+        id: clockColumn
+        readonly property bool hideClock: (pinField.visible || passwordField.visible)
+            && (authenticationView.width >= parent.width - Maui.Style.space.big * 2
+                || y + timeLabel.Layout.preferredHeight + spacing + dateLabel.Layout.preferredHeight >= authenticationView.y)
         opacity: root.contentOpacity
-        anchors.top: parent.top
+        anchors.top: header.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.topMargin: Math.max(48, parent.height * 0.08)
+        anchors.topMargin: Math.max(Maui.Style.space.medium, parent.height * 0.08 - header.y - header.height)
         width: Math.min(900, parent.width - Maui.Style.space.big * 2)
         spacing: 12
         z: 10
 
         Maui.IconLabel {
             id: timeLabel
+            visible: !clockColumn.hideClock
             Layout.fillWidth: true
             Layout.preferredHeight: font.pixelSize * 1.05
             Layout.alignment: Qt.AlignHCenter
@@ -382,6 +454,7 @@ Window {
 
         Maui.IconLabel {
             id: dateLabel
+            visible: !clockColumn.hideClock
             Layout.fillWidth: true
             Layout.preferredHeight: font.pixelSize * 1.3
             Layout.alignment: Qt.AlignHCenter
@@ -836,6 +909,10 @@ Window {
                 icon.height: 40
                 padding: 0
                 hoverEnabled: true
+                ToolTip.delay: 1000
+                ToolTip.timeout: 5000
+                ToolTip.visible: hovered
+                ToolTip.text: qsTr("Suspend")
                 scale: hovered ? 1.12 : 1.0
                 Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 background: Rectangle {
@@ -859,6 +936,10 @@ Window {
                 icon.height: 40
                 padding: 0
                 hoverEnabled: true
+                ToolTip.delay: 1000
+                ToolTip.timeout: 5000
+                ToolTip.visible: hovered
+                ToolTip.text: qsTr("Hibernate")
                 scale: hovered ? 1.12 : 1.0
                 Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 background: Rectangle {
@@ -882,6 +963,10 @@ Window {
                 icon.height: 40
                 padding: 0
                 hoverEnabled: true
+                ToolTip.delay: 1000
+                ToolTip.timeout: 5000
+                ToolTip.visible: hovered
+                ToolTip.text: qsTr("Hybrid Sleep")
                 scale: hovered ? 1.12 : 1.0
                 Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 background: Rectangle {
@@ -905,6 +990,10 @@ Window {
                 icon.height: 40
                 padding: 0
                 hoverEnabled: true
+                ToolTip.delay: 1000
+                ToolTip.timeout: 5000
+                ToolTip.visible: hovered
+                ToolTip.text: qsTr("Suspend Then Hibernate")
                 scale: hovered ? 1.12 : 1.0
                 Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 background: Rectangle {
@@ -928,6 +1017,10 @@ Window {
                 icon.height: 40
                 padding: 0
                 hoverEnabled: true
+                ToolTip.delay: 1000
+                ToolTip.timeout: 5000
+                ToolTip.visible: hovered
+                ToolTip.text: qsTr("Restart")
                 scale: hovered ? 1.12 : 1.0
                 Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 background: Rectangle {
@@ -951,6 +1044,10 @@ Window {
                 icon.height: 40
                 padding: 0
                 hoverEnabled: true
+                ToolTip.delay: 1000
+                ToolTip.timeout: 5000
+                ToolTip.visible: hovered
+                ToolTip.text: qsTr("Shut Down")
                 scale: hovered ? 1.12 : 1.0
                 Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
                 background: Rectangle {

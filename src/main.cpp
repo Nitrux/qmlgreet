@@ -6,6 +6,8 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QSettings>
+#include <QProcess>
+#include <QRegularExpression>
 #include <QFile>
 #include <QCommandLineParser>
 #include <QTextStream>
@@ -20,6 +22,34 @@
 #include "backend/SystemPower.h"
 #include "backend/LayerShell.h"
 #include "backend/SystemBattery.h"
+
+class KeyboardLayout : public QObject
+{
+    Q_OBJECT
+
+    static QString hyprctl(const QStringList &arguments)
+    {
+        QProcess process;
+        process.start(QStringLiteral("hyprctl"), arguments);
+        if (!process.waitForFinished(1000) || process.exitStatus() != QProcess::NormalExit || process.exitCode() != 0)
+            return {};
+        return QString::fromUtf8(process.readAllStandardOutput()).trimmed();
+    }
+
+public:
+    Q_INVOKABLE QString current() const
+    {
+        const auto result = hyprctl({"getoption", "input:kb_layout"});
+        return result.startsWith("str: ") ? result.mid(5).section('\n', 0, 0).section(',', 0, 0) : QString();
+    }
+
+    Q_INVOKABLE bool apply(const QString &code)
+    {
+        if (code.isEmpty() || code.contains(QRegularExpression(QStringLiteral("[^a-z]"))))
+            return false;
+        return hyprctl({"-r", "eval", QStringLiteral("hl.config({ input = { kb_layout = '%1' } })").arg(code)}) == "ok";
+    }
+};
 
 // Custom message handler to redirect Qt debug output to syslog and file
 void syslogMessageHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg)
@@ -157,6 +187,7 @@ int main(int argc, char *argv[])
     }
 
     // Set background image
+    KeyboardLayout keyboardLayout;
     UserModel userModel(avatarImagePath, &app);
 
     QQmlApplicationEngine engine;
@@ -169,6 +200,7 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty("ConfigOverlayOpacity", overlayOpacity);
     engine.rootContext()->setContextProperty("IconMode", iconMode);
     engine.rootContext()->setContextProperty("ConfigLowercaseDate", lowercaseDate);
+    engine.rootContext()->setContextProperty("keyboardLayout", &keyboardLayout);
     engine.rootContext()->setContextProperty("userModel", &userModel);
     engine.rootContext()->setContextProperty("ConfigDefaultSession", defaultSession);
 
@@ -187,3 +219,5 @@ int main(int argc, char *argv[])
 
     return result;
 }
+
+#include "main.moc"
