@@ -710,11 +710,11 @@ Window {
                         : fingerprintState === "remove" ? qsTr("Lift your finger, then place it on the sensor again.")
                         : fingerprintState === "timeout" ? qsTr("Fingerprint verification timed out.")
                         : fingerprintState === "error" ? qsTr("The fingerprint reader encountered an error.")
-                        : scanInstruction ? qsTr("Place your finger on the sensor.")
+                        : scanInstruction ? qsTr("Place your finger on the sensor:")
                         : auth.currentPrompt
                     text2: auth.requiresInput
                         ? (pad.active ? qsTr("Enter your PIN") : qsTr("Enter your password"))
-                        : (scanInstruction || fingerprintMismatch) ? "" : qsTr("Follow the authentication instructions")
+                        : fingerprintMismatch ? "" : qsTr("Follow the authentication instructions")
                 }
 
                 Maui.PasswordField {
@@ -842,6 +842,41 @@ Window {
                     }
                 }
 
+                Canvas {
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.preferredWidth: Maui.Style.iconSizes.big * 1.2
+                    Layout.preferredHeight: Maui.Style.iconSizes.big * 1.2
+                    visible: promptHeader.visible && promptHeader.scanInstruction
+                    readonly property color ink: Maui.Theme.textColor
+                    onInkChanged: requestPaint()
+                    onPaint: {
+                        const ctx = getContext("2d")
+                        ctx.reset()
+                        // Normalized ridge coordinates scale with the theme icon size.
+                        ctx.scale(width, height)
+                        ctx.strokeStyle = ink
+                        ctx.lineWidth = 0.045
+                        ctx.lineCap = "round"
+                        ctx.beginPath()
+                        ctx.moveTo(0.14, 0.30)
+                        ctx.bezierCurveTo(0.31, 0.04, 0.68, 0.03, 0.86, 0.30)
+                        ctx.moveTo(0.09, 0.53)
+                        ctx.bezierCurveTo(0.10, 0.14, 0.77, 0.04, 0.89, 0.51)
+                        ctx.moveTo(0.12, 0.73)
+                        ctx.bezierCurveTo(0.24, 0.58, 0.13, 0.36, 0.43, 0.30)
+                        ctx.bezierCurveTo(0.69, 0.24, 0.79, 0.44, 0.81, 0.62)
+                        ctx.moveTo(0.22, 0.82)
+                        ctx.bezierCurveTo(0.40, 0.63, 0.23, 0.45, 0.46, 0.41)
+                        ctx.bezierCurveTo(0.71, 0.36, 0.64, 0.70, 0.84, 0.76)
+                        ctx.moveTo(0.32, 0.89)
+                        ctx.bezierCurveTo(0.52, 0.69, 0.36, 0.54, 0.49, 0.52)
+                        ctx.bezierCurveTo(0.59, 0.51, 0.53, 0.75, 0.74, 0.85)
+                        ctx.moveTo(0.49, 0.64)
+                        ctx.bezierCurveTo(0.49, 0.78, 0.54, 0.87, 0.63, 0.93)
+                        ctx.stroke()
+                    }
+                }
+
                 Maui.SectionHeader {
                     Layout.fillWidth: true
                     visible: loginStack.failure.length > 0
@@ -896,6 +931,36 @@ Window {
         border.width: 1
         z: 10
 
+        Label {
+            id: sessionTip
+            readonly property Item button: root.visiblePowerButtons().find(
+                control => control.hovered && !control.pressed) ?? null
+            readonly property real inset: 1 / Screen.devicePixelRatio
+            visible: button !== null
+            anchors.bottom: parent.top
+            anchors.bottomMargin: Maui.Style.space.small + inset
+            width: Math.min(root.width, implicitWidth)
+            x: button ? Math.max(-parent.x, Math.min(root.width - parent.x - width,
+                buttonRow.x + button.x + (button.width - width) / 2)) : 0
+            padding: Maui.Style.space.small
+            Maui.Theme.colorSet: Maui.Theme.Tooltip
+            Maui.Theme.inherit: false
+            text: button ? button.ToolTip.text : ""
+            textFormat: Text.PlainText
+            renderType: Text.CurveRendering
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            elide: Text.ElideRight
+            color: Maui.Theme.textColor
+
+            background: Rectangle {
+                radius: Maui.Style.radiusV
+                color: sessionTip.Maui.Theme.backgroundColor
+                border.width: sessionTip.inset
+                border.color: Qt.alpha(sessionTip.Maui.Theme.textColor, 0.10)
+            }
+        }
+
         RowLayout {
             id: buttonRow
             anchors.centerIn: parent
@@ -909,9 +974,6 @@ Window {
                 icon.height: 40
                 padding: 0
                 hoverEnabled: true
-                ToolTip.delay: 1000
-                ToolTip.timeout: 5000
-                ToolTip.visible: hovered
                 ToolTip.text: qsTr("Suspend")
                 scale: hovered ? 1.12 : 1.0
                 Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
@@ -936,9 +998,6 @@ Window {
                 icon.height: 40
                 padding: 0
                 hoverEnabled: true
-                ToolTip.delay: 1000
-                ToolTip.timeout: 5000
-                ToolTip.visible: hovered
                 ToolTip.text: qsTr("Hibernate")
                 scale: hovered ? 1.12 : 1.0
                 Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
@@ -963,9 +1022,6 @@ Window {
                 icon.height: 40
                 padding: 0
                 hoverEnabled: true
-                ToolTip.delay: 1000
-                ToolTip.timeout: 5000
-                ToolTip.visible: hovered
                 ToolTip.text: qsTr("Hybrid Sleep")
                 scale: hovered ? 1.12 : 1.0
                 Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
@@ -990,9 +1046,6 @@ Window {
                 icon.height: 40
                 padding: 0
                 hoverEnabled: true
-                ToolTip.delay: 1000
-                ToolTip.timeout: 5000
-                ToolTip.visible: hovered
                 ToolTip.text: qsTr("Suspend Then Hibernate")
                 scale: hovered ? 1.12 : 1.0
                 Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
@@ -1017,9 +1070,6 @@ Window {
                 icon.height: 40
                 padding: 0
                 hoverEnabled: true
-                ToolTip.delay: 1000
-                ToolTip.timeout: 5000
-                ToolTip.visible: hovered
                 ToolTip.text: qsTr("Restart")
                 scale: hovered ? 1.12 : 1.0
                 Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
@@ -1044,9 +1094,6 @@ Window {
                 icon.height: 40
                 padding: 0
                 hoverEnabled: true
-                ToolTip.delay: 1000
-                ToolTip.timeout: 5000
-                ToolTip.visible: hovered
                 ToolTip.text: qsTr("Shut Down")
                 scale: hovered ? 1.12 : 1.0
                 Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }

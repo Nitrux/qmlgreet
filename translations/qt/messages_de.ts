@@ -161,10 +161,10 @@ TolkTolk records: [["6e65cfa8cff2b9ca6a9c09f26452d4088c60a35bb2e59d262887b35b40d
             <translation>Der Fingerprint passte nicht.</translation>
         </message>
         <message>
-            <source>Place your finger on the sensor.</source>
+            <source>Place your finger on the sensor:</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["f697fe97e3864eea475d93995807d5be120854ca4a8e627e2e091ef5200bad8b", "contextual:5e805b63a21b3a0bc2e0a557a1e0b91ea0778e6edf3a3ad1a6d3e30d836f61c4"]]</translatorcomment>
-            <translation>Legen Sie Ihren Finger auf den Sensor.</translation>
+            <translation>Legen Sie Ihren Finger auf den Sensor:</translation>
         </message>
         <message>
             <source>Enter your PIN</source>

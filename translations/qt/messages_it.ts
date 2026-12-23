@@ -161,10 +161,10 @@ TolkTolk records: [["e5e597f27c7ad4057b8496c8ed878e69b2af11fb8e94dc55bbe1f98c6d2
             <translation>L’impronta digitale non coincide.</translation>
         </message>
         <message>
-            <source>Place your finger on the sensor.</source>
+            <source>Place your finger on the sensor:</source>
             <translatorcomment>Machine translated by TolkTolk.
 TolkTolk records: [["f817d0c554b466a13a3db18fc2ca903e3eeaa85dc6e33e4ae860ab844e8b9c70", "contextual:5e31caf8123792763477b38ae73c4924e9d64f19c8d0ef23cfdaaf1132004300"]]</translatorcomment>
-            <translation>Metti il dito sul sensore.</translation>
+            <translation>Metti il dito sul sensore:</translation>
         </message>
         <message>
             <source>Enter your PIN</source>
